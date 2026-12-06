@@ -13,7 +13,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  site:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.repo.outputs.pages }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - run: npm test
+      - id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          enabled="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .has_pages)"
+          echo "pages=$enabled" >> "$GITHUB_OUTPUT"
   deploy:
+    needs: site
+    if: needs.site.outputs.pages == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,8 +43,6 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
-        with:
-          enablement: true
       - name: Build and verify public files
         run: npm test
       - name: Upload static site
