@@ -3,6 +3,6 @@
   "name": "clarify-cg",
   "compatibility_date": "2025-12-01",
   "assets": {
-    "directory": "."
+    "directory": "./dist"
   }
 }
