@@ -8,14 +8,20 @@
 <meta name="robots" content="noindex">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:24px 16px;color:#1b1f23;background:#fff}
+:focus-visible{outline:3px solid #1b1f23;outline-offset:3px}
+.skip-link{position:absolute;left:16px;top:12px;transform:translateY(-160%);padding:10px 14px;background:#1b1f23;color:#fff;font-weight:700;text-decoration:none;border-radius:6px}
+.skip-link:focus,.skip-link:focus-visible{transform:none}
 h1{font-size:1.6rem}h2{margin-top:2rem;font-size:1.2rem}
 pre{background:#f4f5f7;border:1px solid #dde1e6;border-radius:8px;padding:14px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-size:.85rem}
-a.btn{display:inline-block;padding:8px 14px;border:1px solid #1b1f23;border-radius:6px;color:#1b1f23;text-decoration:none;margin:4px 8px 4px 0}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #1b1f23;border-radius:6px;color:#1b1f23;text-decoration:none;margin:4px 8px 4px 0}
+.home-link{display:inline-flex;align-items:center;min-height:44px}
 .note{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:12px;font-size:.9rem}
 </style>
 </head>
 <body>
-<p><a href="/">Clarify CG</a></p>
+<a class="skip-link" href="#main">Skip to content</a>
+<p><a class="home-link" href="../">Clarify CG</a></p>
+<main id="main" tabindex="-1">
 <h1>Money-Finder Bot: Orchestrator Prompt and Compliance Gate</h1>
 <p>Two files for an AI bot that finds, vets and prepares income ideas. They screen for legal, tax and platform-rule risks. They do not guarantee legality or income.</p>
 <p><a class="btn" href="bot-system-prompt.md" download>Download orchestrator prompt</a><a class="btn" href="compliance-guardrail-SKILL.md" download>Download compliance gate</a></p>
@@ -108,5 +114,6 @@ Not checked / jurisdiction unknown: ...
 ## When not to use
 Never skip this skill. Re-run it if the user's location, employment, or the offer changes.
 </pre>
+</main>
 </body>
 </html>

@@ -7,7 +7,19 @@ const output = new URL("../dist/", import.meta.url);
 await rm(output, { force: true, recursive: true });
 await mkdir(output);
 
-for (const file of ["index.html", "icon.svg", "manifest.webmanifest"]) {
+for (const file of [
+  "index.html",
+  "404.html",
+  "icon.svg",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-192-maskable.png",
+  "icon-512-maskable.png",
+  "apple-touch-icon.png",
+  "manifest.webmanifest",
+  "sw.js",
+  "register-sw.js",
+]) {
   await copyFile(
     fileURLToPath(new URL(file, root)),
     fileURLToPath(new URL(file, output))
