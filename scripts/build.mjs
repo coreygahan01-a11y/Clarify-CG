@@ -19,7 +19,6 @@ for (const file of [
   "manifest.webmanifest",
   "sw.js",
   "register-sw.js",
-  "not-found.js",
 ]) {
   await copyFile(
     fileURLToPath(new URL(file, root)),

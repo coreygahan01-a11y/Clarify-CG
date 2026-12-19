@@ -119,7 +119,6 @@ for (const file of [
   "apple-touch-icon.png",
   "sw.js",
   "register-sw.js",
-  "not-found.js",
   "images/small-habits-steady-days.webp",
   "money-finder/bot-system-prompt.md",
   "money-finder/compliance-guardrail-SKILL.md",
@@ -130,6 +129,7 @@ for (const file of [
 const sw = await readFile(new URL("sw.js", root), "utf8");
 assert(sw.includes("caches.open"), "Service worker should cache static assets");
 assert(sw.includes("index.html"), "Service worker should cache the homepage");
+assert(sw.includes("clarity-static-"), "Service worker caches should be namespaced");
 assert(!/https?:\/\//.test(sw), "Service worker should not depend on remote URLs");
 
 const published = await walk(root);

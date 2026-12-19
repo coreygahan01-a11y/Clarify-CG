@@ -1,4 +1,5 @@
-const CACHE = "clarity-static-v1";
+const CACHE_PREFIX = "clarity-static-";
+const CACHE = CACHE_PREFIX + "v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +12,6 @@ const ASSETS = [
   "./apple-touch-icon.png",
   "./manifest.webmanifest",
   "./register-sw.js",
-  "./not-found.js",
   "./images/small-habits-steady-days.webp",
   "./money-finder/index.html",
   "./money-finder/bot-system-prompt.md",
@@ -27,7 +27,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+          .map((key) => caches.delete(key))
+      )
     ).then(() => self.clients.claim())
   );
 });

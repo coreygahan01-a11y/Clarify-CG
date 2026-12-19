@@ -209,6 +209,31 @@ try {
     await page.getByRole("heading", { name: "Notice patterns. Support recovery." }).waitFor();
   }, { allowFailedNavigation: true });
 
+  await withPage(browser, origin, { width: 390, height: 844 }, async (page) => {
+    const response = await page.goto(origin + "/missing/deeper", { waitUntil: "networkidle" });
+    assert.equal(response?.status(), 404);
+    await page.getByRole("heading", { name: /not found/i }).waitFor();
+    const homeHref = await page.getByRole("link", { name: /back to clarity/i }).getAttribute("href");
+    assert.equal(new URL(homeHref, page.url()).pathname, "/");
+    await page.getByRole("link", { name: /back to clarity/i }).click();
+    await page.getByRole("heading", { name: "Notice patterns. Support recovery." }).waitFor();
+  }, { allowFailedNavigation: true });
+
+  await withPage(browser, origin, { width: 1280, height: 800 }, async (page) => {
+    await page.goto(origin + "/", { waitUntil: "networkidle" });
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      await caches.open("foreign-app-cache");
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map((registration) => registration.unregister()));
+    });
+    await page.reload({ waitUntil: "networkidle" });
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    const cacheNames = await page.evaluate(() => caches.keys());
+    assert(cacheNames.includes("foreign-app-cache"), "Service worker deleted another app's cache");
+    assert(cacheNames.some((name) => name.startsWith("clarity-static-")), "Clarity cache was not created");
+  });
+
   const prompt = await fetch(origin + "/money-finder/bot-system-prompt.md");
   assert.equal(prompt.status, 200);
   assert.match(await prompt.text(), /Money-Finder Orchestrator/);

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0f6e66">
   <title>Page not found — Clarity 2.0</title>
   <meta name="description" content="The requested Clarity page could not be found.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link id="favicon" rel="icon" type="image/svg+xml" href="icon.svg">
+  <link id="apple-icon" rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     :root {
       --bg: #f5f7f3;
@@ -58,7 +58,29 @@
     <p>That address is not part of this Clarity preview. Return home to continue.</p>
     <a id="home-link" href="./">Back to Clarity</a>
   </main>
-  <script src="register-sw.js" defer></script>
-  <script src="not-found.js" defer></script>
+  <script>
+    (async function () {
+      var link = document.getElementById("home-link");
+      var favicon = document.getElementById("favicon");
+      var appleIcon = document.getElementById("apple-icon");
+      var segments = location.pathname.split("/").filter(Boolean);
+      if (segments.length && /\.[a-z0-9]+$/i.test(segments[segments.length - 1])) segments.pop();
+      var root = "./";
+      for (var i = segments.length; i >= 0; i--) {
+        var candidate = "/" + segments.slice(0, i).join("/");
+        if (candidate !== "/") candidate += "/";
+        try {
+          var res = await fetch(candidate + "icon.svg", { cache: "no-store" });
+          if (res.ok) {
+            root = candidate;
+            break;
+          }
+        } catch (error) {}
+      }
+      link.setAttribute("href", root);
+      if (favicon) favicon.setAttribute("href", root + "icon.svg");
+      if (appleIcon) appleIcon.setAttribute("href", root + "apple-touch-icon.png");
+    })();
+  </script>
 </body>
 </html>
