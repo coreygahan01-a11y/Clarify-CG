@@ -13,6 +13,7 @@ const ASSETS = [
   "./manifest.webmanifest",
   "./register-sw.js",
   "./images/small-habits-steady-days.webp",
+  "./money-finder/",
   "./money-finder/index.html",
   "./money-finder/bot-system-prompt.md",
   "./money-finder/compliance-guardrail-SKILL.md",

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readdir, readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -85,7 +86,15 @@ assert(!/href="\/"/.test(money), "Money-Finder should not use href=\"/\"");
 assert(money.includes("bot-system-prompt.md"), "Money-Finder is missing the prompt download");
 assert(money.includes("compliance-guardrail-SKILL.md"), "Money-Finder is missing the compliance download");
 
-await assertPage("404.html");
+const notFound = await assertPage("404.html");
+const inlineScript = notFound.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+assert(inlineScript, "404 page needs an inline recovery script");
+const scriptHash = createHash("sha256").update(inlineScript).digest("base64");
+const vercel = JSON.parse(await readFile(new URL("vercel.json", repo), "utf8"));
+const csp = vercel.headers
+  .flatMap((entry) => entry.headers)
+  .find((header) => header.key === "Content-Security-Policy")?.value;
+assert(csp?.includes(`'sha256-${scriptHash}'`), "CSP hash must match the 404 recovery script");
 
 const manifest = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
 assert(manifest.name && manifest.start_url && manifest.display, "Manifest is missing required fields");
@@ -129,6 +138,7 @@ for (const file of [
 const sw = await readFile(new URL("sw.js", root), "utf8");
 assert(sw.includes("caches.open"), "Service worker should cache static assets");
 assert(sw.includes("index.html"), "Service worker should cache the homepage");
+assert(sw.includes("./money-finder/"), "Service worker should cache the Money-Finder directory URL");
 assert(sw.includes("clarity-static-"), "Service worker caches should be namespaced");
 assert(!/https?:\/\//.test(sw), "Service worker should not depend on remote URLs");
 

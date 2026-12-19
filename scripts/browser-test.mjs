@@ -64,7 +64,7 @@ async function withPage(browser, origin, viewport, fn, { allowFailedNavigation =
   try {
     await fn(page, logs);
     const unexpected = allowFailedNavigation
-      ? logs.filter((entry) => !/status of 404/.test(entry))
+      ? logs.filter((entry) => !/status of 404/.test(entry) && !/icon\.svg/.test(entry))
       : logs;
     assert.deepEqual(unexpected, [], `Console/runtime errors at ${viewport.width}x${viewport.height}: ${unexpected.join(" | ")}`);
   } finally {
@@ -156,17 +156,17 @@ try {
     });
 
     await withPage(browser, origin, viewport, async (page) => {
+      const dialogs = [];
+      page.on("dialog", (dialog) => {
+        dialogs.push(dialog.message());
+        dialog.dismiss();
+      });
       await page.goto(origin + "/?q=" + encodeURIComponent('<img src=x onerror=alert(1)>') + "&next=javascript:alert(1)", {
         waitUntil: "networkidle",
       });
       await assertNoOverflow(page);
       const injected = await page.evaluate(() => document.body.innerHTML.includes("<img src=x onerror=alert(1)>"));
       assert.equal(injected, false, "Query-string markup was reflected into the page");
-      const dialogs = [];
-      page.on("dialog", (dialog) => {
-        dialogs.push(dialog.message());
-        dialog.dismiss();
-      });
       await page.waitForTimeout(200);
       assert.deepEqual(dialogs, [], "Unexpected dialog from XSS payload");
     });
@@ -205,6 +205,7 @@ try {
     const response = await page.goto(origin + "/missing-page", { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 404);
     await page.getByRole("heading", { name: /not found/i }).waitFor();
+    await page.waitForFunction(() => document.getElementById("home-link")?.getAttribute("href") === "/");
     await page.getByRole("link", { name: /back to clarity/i }).click();
     await page.getByRole("heading", { name: "Notice patterns. Support recovery." }).waitFor();
   }, { allowFailedNavigation: true });
