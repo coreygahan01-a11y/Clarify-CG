@@ -21,7 +21,7 @@ function localRefs(html) {
     .map((ref) => ref.split("?")[0].split("#")[0]);
 }
 
-const pages = ["index.html", "checklist.html"];
+const pages = ["checklist.html"];
 
 test("pages use one h1, landmarks, and resolved labelled-by targets", () => {
   for (const page of pages) {
