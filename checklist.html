@@ -6,386 +6,13 @@
   <meta name="theme-color" content="#1f4d45">
   <title>SUD Desk — Telehealth &amp; DEA Compliance Checklist</title>
   <meta name="description" content="Operator checklist for the DEA special-registration rule on telemedicine prescribing. Effective January 1, 2027. Not legal advice.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,480;0,6..72,600;1,6..72,480&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f4efe6;
-      --sheet: #fffdf8;
-      --ink: #1c1915;
-      --muted: #5e574c;
-      --rule: #d9d0c2;
-      --line: #1c1915;
-      --accent: #1f4d45;
-      --accent-soft: #e5f0ec;
-      --note: #f3e6d0;
-      --note-edge: #c4a36a;
-      --shadow: 0 18px 50px rgba(48, 38, 22, 0.08);
-      --serif: "Newsreader", Palatino, "Palatino Linotype", Georgia, serif;
-      --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(1200px 500px at 50% -10%, #fff 0%, transparent 55%),
-        var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      line-height: 1.5;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      max-width: 46rem;
-      margin: 0 auto;
-      padding: 1.1rem 1.25rem 0;
-    }
-
-    .toolbar a {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-
-    .toolbar button {
-      appearance: none;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #f7f4ee;
-      font: 600 0.92rem/1 var(--sans);
-      padding: 0.55rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .toolbar button:hover { background: #173c36; }
-    .toolbar button:focus-visible,
-    .toolbar a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .sheet {
-      max-width: 46rem;
-      margin: 1rem auto 3rem;
-      background: var(--sheet);
-      border: 1px solid #e4dccf;
-      border-top: 6px solid var(--accent);
-      box-shadow: var(--shadow);
-      padding: 2.4rem 2.4rem 2rem;
-    }
-
-    .kicker {
-      margin: 0 0 0.7rem;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(2rem, 4.4vw, 2.75rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-    }
-
-    .deck {
-      margin: 1rem 0 0;
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 480;
-      line-height: 1.4;
-      color: #3a342c;
-    }
-
-    .meta {
-      margin: 1.15rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .byline {
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .disclaimer,
-    .dropped,
-    .takeaway {
-      margin: 1.4rem 0 0;
-      padding: 0.9rem 1rem;
-      background: var(--note);
-      border-left: 3px solid var(--note-edge);
-    }
-
-    .disclaimer strong,
-    .dropped strong,
-    .takeaway strong {
-      font-weight: 700;
-    }
-
-    .disclaimer p,
-    .dropped p,
-    .takeaway p {
-      margin: 0;
-    }
-
-    .takeaway { background: var(--accent-soft); border-left-color: var(--accent); }
-
-    main { margin-top: 2.2rem; }
-
-    section { margin: 0 0 2.1rem; }
-
-    h2 {
-      display: flex;
-      gap: 0.7rem;
-      align-items: baseline;
-      margin: 0 0 0.85rem;
-      padding-top: 0.2rem;
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    h2 .num {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    h3 {
-      margin: 1.15rem 0 0.4rem;
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
-    p { margin: 0.55rem 0; text-wrap: pretty; }
-
-    .table-wrap { overflow-x: auto; margin: 0.8rem 0 0.2rem; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.96rem;
-    }
-
-    .caption {
-      margin: 0.8rem 0 0.45rem;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    th, td {
-      text-align: left;
-      vertical-align: top;
-      padding: 0.55rem 0.7rem 0.55rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    th {
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    td:first-child,
-    th:first-child { width: 11.5rem; padding-right: 0.8rem; }
-
-    .reg td:first-child,
-    .reg th:first-child { width: 12.5rem; }
-
-    .plan td:first-child,
-    .plan th:first-child { width: 6.2rem; }
-
-    .checks {
-      list-style: none;
-      margin: 0.8rem 0 0;
-      padding: 0;
-    }
-
-    .checks > li {
-      display: grid;
-      grid-template-columns: 0.85rem 1fr;
-      gap: 0.7rem;
-      align-items: start;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .box {
-      width: 0.78rem;
-      height: 0.78rem;
-      margin-top: 0.28rem;
-      border: 1.5px solid var(--line);
-      background: transparent;
-    }
-
-    .checks p { margin: 0; }
-
-    .line {
-      display: block;
-      width: min(18rem, 100%);
-      height: 1.35rem;
-      margin-top: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .dates {
-      list-style: none;
-      margin: 0.45rem 0 0;
-      padding: 0;
-    }
-
-    .dates li {
-      display: block;
-      border: 0;
-      padding: 0.12rem 0;
-      grid-template-columns: none;
-    }
-
-    .dates time {
-      display: inline-block;
-      min-width: 12.5rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    footer {
-      margin-top: 1.6rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer p { margin: 0.4rem 0; }
-
-    footer a { color: var(--accent); }
-
-    @media screen and (max-width: 640px) {
-      .sheet { margin: 0.75rem 0.7rem 2rem; padding: 1.4rem 1.05rem 1.3rem; }
-      .toolbar { padding-inline: 0.85rem; }
-      .dates time { display: block; min-width: 0; }
-      h1 { font-size: 1.85rem; }
-      table:not(.plan),
-      table:not(.plan) thead,
-      table:not(.plan) tbody,
-      table:not(.plan) tr,
-      table:not(.plan) th,
-      table:not(.plan) td { display: block; width: auto; }
-      table:not(.plan) { width: 100%; }
-      table:not(.plan) thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-      }
-      table:not(.plan) tr {
-        padding: 0.55rem 0 0.7rem;
-        border-bottom: 1px solid var(--rule);
-      }
-      table:not(.plan) td {
-        border: 0;
-        padding: 0.12rem 0;
-      }
-      table:not(.plan) td:first-child { font-weight: 700; }
-      table:not(.plan) td[data-label] { margin-top: 0.35rem; }
-      table:not(.plan) td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        margin-bottom: 0.05rem;
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-    }
-
-    @page {
-      size: letter;
-      margin: 0.65in;
-    }
-
-    @media print {
-      html { scroll-behavior: auto; }
-      body {
-        background: #fff;
-        font-size: 10.5pt;
-        color: #000;
-      }
-      .toolbar { display: none; }
-      .sheet {
-        max-width: none;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-        background: #fff;
-      }
-      h1 { font-size: 22pt; }
-      .deck { font-size: 12pt; }
-      h2 { font-size: 14pt; break-after: avoid; }
-      h3 { break-after: avoid; }
-      a { color: inherit; text-decoration: none; }
-      .disclaimer,
-      .dropped,
-      .takeaway,
-      .kicker {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .disclaimer,
-      .dropped { background: #f3e6d0; }
-      .takeaway { background: #e5f0ec; }
-      .checks > li,
-      tr,
-      .disclaimer,
-      .dropped,
-      .takeaway,
-      .line {
-        break-inside: avoid;
-      }
-      thead { display: table-header-group; }
-      section { break-inside: auto; }
-      footer { break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/print.js" defer></script>
 </head>
 <body>
   <div class="toolbar">
     <a href="index.html">Clarity</a>
-    <button type="button" onclick="window.print()">Print checklist</button>
+    <button type="button" data-print>Print checklist</button>
   </div>
 
   <article class="sheet">
@@ -394,7 +21,7 @@
       <h1>The SUD clinic operator’s telehealth &amp; DEA compliance checklist</h1>
       <p class="deck">What the DEA’s new special-registration rule means for your clinic, and what to do before January 1, 2027. The operator version, not the 200-page version.</p>
       <p class="meta">Source rule: Special Registrations for Telemedicine and Limited State Telemedicine Registrations, 91 FR 77660 (Docket DEA-407, RIN 1117-AB40). Published December 2, 2026. Effective January 1, 2027.</p>
-      <p class="byline">By Corey Gahan. Clinical research operations (45 trials, inception to FDA submission) and SUD research translation. Version 1.0, December 2026.</p>
+      <p class="byline">By Corey Gahan. Clinical research operations (45 trials, inception to FDA submission) and SUD research translation. Version 1.1, December 2026.</p>
       <aside class="disclaimer">
         <p><strong>Read this first.</strong> This checklist is an operational planning aid based on the published final rule and public summaries. It is not legal advice. Confirm every item with your compliance counsel and the official rule text before you change clinic policy.</p>
       </aside>
@@ -423,7 +50,7 @@
               </tr>
               <tr>
                 <td>Jan 1, 2027</td>
-                <td>Final rule takes effect.</td>
+                <td>Final rule takes effect. Patient verification, photographic records, encounter records, and centralized recordkeeping apply from this date.</td>
               </tr>
               <tr>
                 <td>Jan 1 to Aug 15, 2027</td>
@@ -434,8 +61,12 @@
                 <td>Online application portal for special registration expected to open (per industry timelines; verify with DEA).</td>
               </tr>
               <tr>
+                <td>On or before Aug 15, 2027</td>
+                <td>Submit the special-registration application by this date to qualify for temporary prescribing authority under 21 CFR 1307.43 while DEA review is pending. Advanced Telemedicine Prescribing Registration applicants may continue Schedule II–V prescribing; Telemedicine Prescribing Registration applicants may continue Schedule III–V prescribing, by audio-video, for patients without a prior in-person evaluation.</td>
+              </tr>
+              <tr>
                 <td>Jan 1, 2028</td>
-                <td>Certain recordkeeping and pharmacy reporting obligations begin.</td>
+                <td>Photographic records must be stored in the patient chart (21 CFR 1304.04(i)(2)). Before that date they may be stored securely outside the chart. Pharmacy reporting (21 CFR 1304.60) also begins.</td>
               </tr>
               <tr>
                 <td>2032</td>
@@ -445,7 +76,7 @@
           </table>
         </div>
         <aside class="takeaway">
-          <p><strong>Operator takeaway.</strong> You have a bridge, not a cliff. But the bridge ends August 15, 2027, and the portal may open only weeks before you need it. Do the groundwork now.</p>
+          <p><strong>Operator takeaway.</strong> You have a bridge, not a cliff. The bridge ends August 15, 2027. Submit the special-registration application on or before that date if you need to keep prescribing while DEA review is pending. The portal may open only weeks before you need it. Do the groundwork now.</p>
         </aside>
       </section>
 
@@ -512,7 +143,7 @@
           </li>
           <li>
             <span class="box" aria-hidden="true"></span>
-            <p><strong>Identity.</strong> Confirm patient identity, including photographic records in certain cases.</p>
+            <p><strong>Identity.</strong> Confirm patient identity, including photographic records in certain cases. Keep those photographic records from January 1, 2027. Store them in the patient chart by January 1, 2028; secure storage outside the chart is allowed before then.</p>
           </li>
           <li>
             <span class="box" aria-hidden="true"></span>
@@ -524,7 +155,7 @@
           </li>
           <li>
             <span class="box" aria-hidden="true"></span>
-            <p><strong>Records.</strong> Maintain telemedicine encounter records and centralized records.</p>
+            <p><strong>Records.</strong> Maintain telemedicine encounter records and centralized records. These apply from January 1, 2027.</p>
           </li>
           <li>
             <span class="box" aria-hidden="true"></span>
@@ -539,11 +170,11 @@
 
       <section id="buprenorphine" aria-labelledby="s4">
         <h2 id="s4"><span class="num">04</span> Buprenorphine and opioid use disorder: the special case</h2>
-        <p>The January 2025 “Expansion of Buprenorphine Treatment via Telemedicine Encounter” final rule is a separate pathway from special registration. Public summaries of the new rule note buprenorphine can be prescribed for 30 days via telehealth with an in-person visit required afterward in some scenarios.</p>
+        <p>The January 2025 “Expansion of Buprenorphine Treatment via Telemedicine Encounter” final rule is a separate pathway from special registration. Under that pathway, a practitioner may prescribe an initial six-month supply of buprenorphine by telemedicine. After that initial supply, treatment can continue after an in-person medical evaluation, or through another authorized telemedicine pathway.</p>
         <ul class="checks">
           <li>
             <span class="box" aria-hidden="true"></span>
-            <p>Map every buprenorphine patient pathway: telehealth initiation, audio-only vs. audio-video, and first-fill timing.</p>
+            <p>Map every buprenorphine patient pathway: telehealth initiation, audio-only vs. audio-video, the initial six-month supply, and first-fill timing.</p>
           </li>
           <li>
             <span class="box" aria-hidden="true"></span>
@@ -596,10 +227,10 @@
             <div>
               <p>Set calendar reminders.</p>
               <ul class="dates">
-                <li><time datetime="2027-01-01">Jan 1, 2027</time> Final rule takes effect</li>
+                <li><time datetime="2027-01-01">Jan 1, 2027</time> Rule takes effect. Verification, photographic, encounter, and centralized records begin</li>
                 <li><time datetime="2027-06-15">Jun 15, 2027</time> Portal expected to open</li>
-                <li><time datetime="2027-08-15">Aug 15, 2027</time> Bridge ends</li>
-                <li><time datetime="2028-01-01">Jan 1, 2028</time> Recordkeeping obligations begin</li>
+                <li><time datetime="2027-08-15">Aug 15, 2027</time> Bridge ends. Last day to apply if you need to keep prescribing while review is pending</li>
+                <li><time datetime="2028-01-01">Jan 1, 2028</time> Store identity photographs in the patient chart. Pharmacy reporting begins</li>
               </ul>
             </div>
           </li>
