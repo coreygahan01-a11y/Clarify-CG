@@ -10,8 +10,9 @@ Vercel, Cloudflare Workers, and GitHub Pages all serve `dist/`. Run `npm ci`
 and `npx playwright install chromium`, then `npm test` to build the site and
 verify navigation, PWA assets, security markup, and desktop plus mobile
 layouts. The static build requires Node but does not require installing
-Wrangler. To check Workers packaging without publishing, run `npm ci` then
-`npm run check:workers`.
+Wrangler. Wrangler runs `npm run build` before deploy or preview, because
+`dist/` is generated and is not committed. To check Workers packaging without
+publishing, run `npm ci` then `npm run check:workers`.
 
 GitHub Pages must be enabled once in repository settings (Build and deployment
 source: GitHub Actions). The workflow token cannot create the Pages site, so

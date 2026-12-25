@@ -152,6 +152,10 @@ assert(published.includes("money-finder/index.html"));
 const sourceHtml = await readFile(new URL("index.html", repo), "utf8");
 assertSafeMarkup(sourceHtml, "source index.html");
 
+const wrangler = await readFile(new URL("wrangler.jsonc", repo), "utf8");
+assert(wrangler.includes('"command": "npm run build"'), "Wrangler should build dist before deploy or preview");
+assert(wrangler.includes('"directory": "./dist"'), "Wrangler should publish the dist directory");
+
 const distStat = await stat(fileURLToPath(root));
 assert(distStat.isDirectory(), "dist/ was not built");
 
