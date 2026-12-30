@@ -2,7 +2,7 @@
 
 Static deploy of Clarity 2.0 from zip (preview only).
 
-The operator checklist is a read-only, print-ready page at `checklist.html`. It stays in the repository for clinic use and is not copied into `dist/`, so the published Clarity site does not include it.
+The operator checklist is a read-only, print-ready page at `checklist.html`, published with the site at `/checklist.html`.
 
 ## Deployment
 

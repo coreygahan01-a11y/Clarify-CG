@@ -19,7 +19,16 @@ for (const file of [
   "manifest.webmanifest",
   "sw.js",
   "register-sw.js",
+  "checklist.html",
 ]) {
+  await copyFile(
+    fileURLToPath(new URL(file, root)),
+    fileURLToPath(new URL(file, output))
+  );
+}
+
+await mkdir(new URL("assets/", output));
+for (const file of ["assets/site.css", "assets/print.js"]) {
   await copyFile(
     fileURLToPath(new URL(file, root)),
     fileURLToPath(new URL(file, output))
